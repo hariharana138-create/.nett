@@ -1,0 +1,258 @@
+Program 1  odd or even
+using System;
+
+public class Program
+{
+    public static void Main()
+    {
+        Console.Write("Enter starting number: ");
+        int start = int.Parse(Console.ReadLine());
+
+        Console.Write("Enter ending number: ");
+        int end = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Even numbers are:");
+
+        for (int i = start; i <= end; i++)
+        {
+            if (i % 2 == 0)
+            {
+                Console.WriteLine(i);
+            }
+        }
+    }
+}
+
+Program 2  string in ascarray 
+using System;
+
+public class Program
+{
+    public static void Main()
+    {
+        Console.Write("How many numbers? ");
+        int n = int.Parse(Console.ReadLine());
+
+        int[] nums = new int[n];
+
+        Console.WriteLine("Enter the numbers:");
+        for (int i = 0; i < n; i++)
+        {
+            nums[i] = int.Parse(Console.ReadLine());
+        }
+
+        Array.Sort(nums);
+
+        Console.WriteLine("Sorted numbers:");
+        for (int i = 0; i < n; i++)
+        {
+            Console.WriteLine(nums[i]);
+        }
+    }
+}
+
+Program 3  polymorphism
+using System;
+
+class calculator
+{
+    public int Add(int a, int b)
+    {
+        return a + b;
+    }
+
+    public double add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
+}
+
+class program
+{
+    static void Main()
+    {
+        calculator calc = new calculator();
+        Console.WriteLine("Add (int, int): " + calc.Add(5, 10));
+        Console.WriteLine("Add (double, double): " + calc.add(4, 5, 2));
+        Console.WriteLine("Add (int, int, int): " + calc.add(1, 2, 3));
+    }
+}
+
+Program 4 exception handling
+using System;
+
+namespace programs
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            int a, b, c, d;
+            Console.WriteLine("Enter 3 int:");
+            a = Convert.ToInt32(Console.ReadLine());
+            b = Convert.ToInt32(Console.ReadLine());
+            c = Convert.ToInt32(Console.ReadLine());
+
+            d = 0;
+
+            try
+            {
+                d = a / b;
+            }
+            catch (DivideByZeroException e)
+            {
+                Console.WriteLine("You can't divide by zero!");
+            }
+            finally
+            {
+                Console.WriteLine("Result is: " + d);
+                Console.ReadKey();
+            }
+        }
+    }
+}
+
+Program 5 string handling
+using System;
+
+namespace Strings
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Enter a string:");
+            string a = Console.ReadLine();
+
+            // Substring
+            Console.WriteLine("Substring (2,5): " + a.Substring(2, 5));
+
+            // Character at position
+            Console.WriteLine("Character at position 2: " + a[2]);
+
+            // To Upper & Lower
+            Console.WriteLine("Uppercase: " + a.ToUpper());
+            Console.WriteLine("Lowercase: " + a.ToLower());
+
+            // Length
+            Console.WriteLine("Length: " + a.Length);
+
+            // Replace spaces with "-"
+            Console.WriteLine("Replace spaces: " + a.Replace(" ", "-"));
+
+            // Find "is"
+            Console.WriteLine("Index of 'is': " + a.IndexOf("is"));
+        }
+    }
+}
+
+Program 6  basic controls
+textBox3.Text = Convert.ToString(
+    Convert.ToInt32(textBox1.Text) + Convert.ToInt32(textBox2.Text));
+
+Program 10 data base
+  private void button1_Click(object sender, EventArgs e)
+        {
+            String connStr = "server=localhost;user id=root;password=password;database=login;SslMode=none;";
+            String query = "SELECT * FROM `users` WHERE username=@username AND password=@password";
+
+
+            using (MySqlConnection conn=new MySqlConnection(connStr))
+            {
+                try
+                {
+                    conn.Open();
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@username", textBox1.Text);
+                    cmd.Parameters.AddWithValue("@password", textBox2.Text);
+
+
+                    MySqlDataReader reader = cmd.ExecuteReader();
+                    if (reader.HasRows)
+                    {
+                        MessageBox.Show("Login Successful!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Invalid Username or Password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    reader.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error:" + ex.Message);
+                }
+            }
+        }
+    }
+}
+
+
+anothe way 10
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+
+namespace pro_10_login
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+            textBox2.PasswordChar = '*'; // Hides password characters
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string connStr = "server=localhost; user id=root; password=password; database=login; SslMode=none;";
+            string query = "SELECT * FROM users WHERE username=@username AND password=@password";
+
+            using (MySqlConnection conn = new MySqlConnection(connStr))
+            {
+                try
+                {
+                    conn.Open();
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@username", textBox1.Text);
+                    cmd.Parameters.AddWithValue("@password", textBox2.Text);
+
+                    MySqlDataReader reader = cmd.ExecuteReader();
+
+                    if (reader.HasRows)
+                    {
+                        MessageBox.Show("Login Successful", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Invalid Username or Password", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+
+                    reader.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+            }
+        }
+    }
+}
+
+pm>Install -Package Mysql.Data -Version 6.9.12
+
